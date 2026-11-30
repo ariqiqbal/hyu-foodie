@@ -343,6 +343,13 @@ html,body{background:var(--bg);color:var(--ink)}
 /* language + theme buttons */
 .langbtn{height:52px;min-width:56px;border:0;border-radius:16px;background:var(--paper);box-shadow:var(--shadow-sm);font-weight:800;font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:2px;padding:0 10px;flex:none}
 .langbtn b{color:var(--brand-ink)}
+.langtog{display:flex;align-items:center;height:44px;padding:4px;border-radius:999px;background:var(--paper);border:1.5px solid var(--brand-dark);box-shadow:var(--shadow-sm);flex:none}
+:root[data-theme="dark"] .langtog{border-color:#5EA8E0}
+.langtog button{border:0;background:none;height:100%;min-width:42px;padding:0 12px;border-radius:999px;font-weight:800;font-size:13.5px;color:var(--brand-ink)}
+.langtog button[aria-pressed="true"]{background:var(--brand-dark);color:#fff}
+:root[data-theme="dark"] .langtog button[aria-pressed="true"]{background:#0B5A92}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .langtog{border-color:#5EA8E0}:root:not([data-theme="light"]) .langtog button[aria-pressed="true"]{background:#0B5A92}}
+.topbar .locpill{min-width:0;overflow:hidden;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -413,7 +420,7 @@ function applyTheme(){const r=document.documentElement;if(S.theme==="system")r.r
 function setTheme(t){S.theme=t;try{localStorage.setItem("hyu-theme",t)}catch(e){}applyTheme();render();}
 function toggleDark(){const dark=document.documentElement.getAttribute("data-theme")==="dark"||(S.theme==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);setTheme(dark?"light":"dark");}
 function setLang(l){S.lang=l;try{localStorage.setItem("hyu-lang",l)}catch(e){}document.documentElement.lang=l;render();}
-function langBtn(){return `<button class="langbtn" type="button" onclick="setLang(S.lang==='en'?'ko':'en')" aria-label="Language: ${KO()?"Korean":"English"}. Tap to change.">${KO()?`<b>한</b>/EN`:`<b>EN</b>/한`}</button>`;}
+function langBtn(){return `<div class="langtog" role="group" aria-label="Language">${[["en","EN"],["ko","한"]].map(([k,l])=>`<button type="button" aria-pressed="${S.lang===k}" onclick="setLang('${k}')" lang="${k}">${l}</button>`).join("")}</div>`;}
 function score(p){const t=tally(p.id);return (t.pick?1000:0)+t.y*3-t.n*2+rscore(p)*8+(S.mode==="halal"?({halal:40,porkfree:20,halalc:10}[p.diet]||0):0)-(p.m??900)/100;}
 // General home: a mixed, random pick from each food group (new mix each visit, stable while you use the app)
 let MIXSEED=Math.floor(Math.random()*1e9);
@@ -504,9 +511,9 @@ function banner(){
 function gcard(p){return `<article class="gc"><a class="stretch" href="#p-${p.id}" aria-label="${esc(nm(p))}"></a><div class="ph">${picSrc(p)?`<img src="${picSrc(p)}" alt="" loading="lazy">`:""}</div><h3>${esc(nm(p))}</h3><div class="meta">${esc(cu(p))}${dot}${p.m!=null?p.m+" m":"near"}</div>${rateOf(p)||tally(p.id).t?`<div class="meta">${rateChip(p)}${rateOf(p)&&tally(p.id).t?dot:""}${voteLine(p)}</div>`:""}<div class="tags">${badge(p.diet)}</div>${heartBtn(p.id)}</article>`;}
 function homeTop(){
   return `
-  <div class="topbar"><span class="locpill"><i>${ic("pin")}</i>Hanyang Univ. ERICA</span><div class="row" style="gap:8px"><button class="iconbtn" onclick="toggleDark()" aria-label="Dark mode">${ic("moon")}</button><a class="iconbtn" href="#saved" aria-label="Saved places">${ic("heart")}</a></div></div>
+  <div class="topbar"><span class="locpill"><i>${ic("pin")}</i>Hanyang Univ. ERICA</span><div class="row" style="gap:8px">${langBtn()}<button class="iconbtn" onclick="toggleDark()" aria-label="Dark mode">${ic("moon")}</button></div></div>
   <div class="hero-t"><h1>What do you feel<br>like eating today?</h1><p>Hello, ERICA. Food within a 7-minute walk.</p></div>
-  <div class="hsearch"><form class="search" onsubmit="event.preventDefault();S.q=this.q.value;S.limit=30;location.hash='explore'"><label class="sr" for="q">Search</label>${ic("search")}<input id="q" name="q" placeholder="Search food or restaurant, 한글 OK" autocomplete="off"></form>${langBtn()}<a class="sqbtn" href="#explore" aria-label="Filters">${ic("filter")}</a></div>
+  <div class="hsearch"><form class="search" onsubmit="event.preventDefault();S.q=this.q.value;S.limit=30;location.hash='explore'"><label class="sr" for="q">Search</label>${ic("search")}<input id="q" name="q" placeholder="Search food or restaurant, 한글 OK" autocomplete="off"></form><a class="sqbtn" href="#explore" aria-label="Filters">${ic("filter")}</a></div>
   ${modePicker()}
   ${banner()}
   ${hchips()}
@@ -563,11 +570,11 @@ function tile(l,h,i,bg,fg,f){return `<a class="tile" href="#${h}" ${f?`onclick="
 function filtered(){const q=S.q.trim().toLowerCase();let l=PLACES.filter(p=>modeMatch(p)&&match(p,S.filter));if(q)l=l.filter(p=>(p.name+" "+(p.ko||"")+" "+p.cuisine+" "+(p.cat||"")+" "+(p.dishes||[]).join(" ")).toLowerCase().includes(q));return S.sort==="near"?[...l].sort((a,b)=>(a.m??9999)-(b.m??9999)):sorted(l);}
 function vExplore(){
   if(S.mode==="mart"){const q=S.q.trim().toLowerCase();const l=MARTS.filter(m=>!q||(m.name+" "+(m.ko||"")+" "+(m.items||[]).join(" ")).toLowerCase().includes(q));
-    return `<div class="hsearch" style="margin-top:6px"><form class="search" onsubmit="event.preventDefault()"><label class="sr" for="q2">Search</label>${ic("search")}<input id="q2" value="${esc(S.q)}" placeholder="Search mart or item" oninput="S.q=this.value;render()" autocomplete="off"></form>${langBtn()}</div>
+    return `<div class="hsearch" style="margin-top:6px"><form class="search" onsubmit="event.preventDefault()"><label class="sr" for="q2">Search</label>${ic("search")}<input id="q2" value="${esc(S.q)}" placeholder="Search mart or item" oninput="S.q=this.value;render()" autocomplete="off"></form></div>
   ${modePicker()}
   <p class="small muted">${l.length} mart${l.length===1?"":"s"}</p><div class="list">${l.map(mcard).join("")||`<div class="card empty"><h3>No match</h3></div>`}</div>`;}
   const fl=MFILTERS[S.mode];if(!fl.some(f=>f[0]===S.filter))S.filter="all";
-  return `<div class="hsearch" style="margin-top:6px"><form class="search" onsubmit="event.preventDefault()"><label class="sr" for="q2">Search</label>${ic("search")}<input id="q2" value="${esc(S.q)}" placeholder="Restaurants near ERICA" oninput="S.q=this.value;S.limit=30;renderList()" autocomplete="off"></form>${langBtn()}</div>
+  return `<div class="hsearch" style="margin-top:6px"><form class="search" onsubmit="event.preventDefault()"><label class="sr" for="q2">Search</label>${ic("search")}<input id="q2" value="${esc(S.q)}" placeholder="Restaurants near ERICA" oninput="S.q=this.value;S.limit=30;renderList()" autocomplete="off"></form></div>
   ${modePicker()}
   <div class="chips" role="group" aria-label="Filter">${fl.map(([k,l])=>`<button class="chip${k==="pick"?" pick":""}" aria-pressed="${S.filter===k}" onclick="S.filter='${k}';S.limit=30;render()">${k==="pick"?ic("award"):""}${l}</button>`).join("")}</div>
   <div id="list">${listHtml(filtered())}</div>`;
