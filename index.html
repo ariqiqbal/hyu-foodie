@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FAFAFA">
+<meta name="theme-color" content="#F5F2ED">
 <meta name="description" content="HYU Foodie: halal, pork-free, vegan and Chinese food near Hanyang University ERICA, with student votes and an AI food bot.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -350,6 +350,47 @@ html,body{background:var(--bg);color:var(--ink)}
 :root[data-theme="dark"] .langtog button[aria-pressed="true"]{background:#0B5A92}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .langtog{border-color:#5EA8E0}:root:not([data-theme="light"]) .langtog button[aria-pressed="true"]{background:#0B5A92}}
 .topbar .locpill{min-width:0;overflow:hidden;white-space:nowrap}
+@media (max-width:370px){.topbar .locpill{font-size:12px;padding-right:10px}.langtog button{min-width:36px;padding:0 9px}}
+
+/* v8 "Navy Sand + Terracotta": dark blue main colour, soft terracotta accent, sand background */
+:root{--bg:#F5F2ED;--paper:#FFFFFF;--line:#EAE4DA;--ink:#1C2430;--muted:#5E636B;--chip:#F1ECE4;
+  --brand:#163A5C;--brand-dark:#0E263D;--brand-ink:#163A5C;--brand-soft:#E4ECF3;
+  --accent:#D9774A;--accent-strong:#B85C34;--accent-soft:#F8E8DE;--accent-ink:#9A4A23;--tile:#EFE6D8;--star:#E9A23B;
+  --grad:linear-gradient(135deg,#24557F 0%,#0E263D 100%);--bn:linear-gradient(120deg,#0E263D 0%,#24557F 100%);--bn1:#0E263D;
+  --shadow:0 6px 20px rgba(20,30,40,.06);--shadow-sm:0 3px 10px rgba(20,30,40,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111618;--paper:#1B2326;--line:#2C373B;--chip:#232D31;--muted:#B0B6BA;
+  --brand:#7FB2D9;--brand-dark:#0E263D;--brand-ink:#9CC6E6;--brand-soft:#16293A;--accent:#E8946A;--accent-strong:#C4673D;--accent-soft:#33221A;--accent-ink:#F2B595;--tile:#262622;--bn1:#0B1F30}}
+:root[data-theme="dark"]{--bg:#111618;--paper:#1B2326;--line:#2C373B;--chip:#232D31;--muted:#B0B6BA;
+  --brand:#7FB2D9;--brand-dark:#0E263D;--brand-ink:#9CC6E6;--brand-soft:#16293A;--accent:#E8946A;--accent-strong:#C4673D;--accent-soft:#33221A;--accent-ink:#F2B595;--tile:#262622;--bn1:#0B1F30}
+body{background:var(--bg)}
+.pc,.gc,.search,.seg,.card:not(.explain),.facts,.stats a,.stats div{border:1px solid var(--line);box-shadow:var(--shadow)}
+.cats{gap:10px}.cat{width:78px;padding:10px 4px 9px;border-radius:20px;gap:6px;background:var(--tile)}
+.cat img,.cat .all{width:54px;height:54px;border:0;box-shadow:0 4px 10px rgba(0,0,0,.10)}
+.sechead h2{display:inline-flex;align-items:center;gap:8px}.sechead h2::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hero-t h1 .pop{color:var(--accent)}
+.banner{background:var(--bn)!important}.banner::before{background:linear-gradient(90deg,var(--bn1) 42%,transparent 78%)!important}
+.banner .cta{color:#0E263D}
+.seg button[aria-pressed="true"],.sqbtn,.tab.ai .ic,.locpill i,.profile,.bubble.me{background:var(--grad)}
+.chip[aria-pressed="true"],.langtog button[aria-pressed="true"],.btn.primary,.num.gold,.toast{background:#0E263D;color:#fff}
+.langtog{border-color:#163A5C}.langtog button{color:var(--brand-ink)}
+:root[data-theme="dark"] .langtog{border-color:#7FB2D9}
+.tab[aria-current="page"]{color:var(--brand-ink)}.tab[aria-current="page"]::after{background:var(--accent)}
+.tab.ai[aria-current="page"] .ic{background:var(--accent-strong)}
+.gc .heart{background:var(--grad);color:#fff}.gc .heart[aria-pressed="true"]{background:var(--accent-strong);color:#fff}
+.heart[aria-pressed="true"],.iconbtn[aria-pressed="true"]{color:var(--accent)}
+.seeall{color:var(--brand-ink)}
+.vote .btn{border:1.5px solid var(--accent)}
+.vote .yes[aria-pressed="true"]{background:var(--accent-strong);color:#fff;border-color:var(--accent-strong)}
+.rate button.on{background:var(--accent-soft);color:var(--accent-strong)}
+.note.tip{background:var(--accent-soft);color:var(--accent-ink)}
+.vt svg{color:var(--accent)}
+.btn.orange,.btn.accent{background:var(--accent-strong);color:#fff}
+h1{letter-spacing:-.03em}h2,h3{letter-spacing:-.02em}
+.pc,.gc,.card:not(.explain){border-radius:22px}
+.chip,.badge{letter-spacing:.01em}
+.seg{border-radius:18px}.seg button{border-radius:14px;transition:background .2s}
+.cat{transition:transform .15s}.cat:active,.pc:active,.gc:active{transform:scale(.98)}
+.vote .btn{border-radius:14px}
 </style>
 </head>
 <body>
@@ -416,7 +457,7 @@ async function rate(id,stars){
   toast(next?(KO()?`${next}점을 주셨어요. 감사합니다!`:`Thanks! You gave ${next} star${next>1?"s":""}.`):(KO()?"평점을 지웠어요":"Rating removed"));loadRatings().then(softRender);
 }
 function applyTheme(){const r=document.documentElement;if(S.theme==="system")r.removeAttribute("data-theme");else r.setAttribute("data-theme",S.theme);
-  const dark=S.theme==="dark"||(S.theme==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=dark?"#121618":"#FAFAFA";}
+  const dark=S.theme==="dark"||(S.theme==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=dark?"#111618":"#F5F2ED";}
 function setTheme(t){S.theme=t;try{localStorage.setItem("hyu-theme",t)}catch(e){}applyTheme();render();}
 function toggleDark(){const dark=document.documentElement.getAttribute("data-theme")==="dark"||(S.theme==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);setTheme(dark?"light":"dark");}
 function setLang(l){S.lang=l;try{localStorage.setItem("hyu-lang",l)}catch(e){}document.documentElement.lang=l;render();}
@@ -512,7 +553,7 @@ function gcard(p){return `<article class="gc"><a class="stretch" href="#p-${p.id
 function homeTop(){
   return `
   <div class="topbar"><span class="locpill"><i>${ic("pin")}</i>Hanyang Univ. ERICA</span><div class="row" style="gap:8px">${langBtn()}<button class="iconbtn" onclick="toggleDark()" aria-label="Dark mode">${ic("moon")}</button></div></div>
-  <div class="hero-t"><h1>What do you feel<br>like eating today?</h1><p>Hello, ERICA. Food within a 7-minute walk.</p></div>
+  <div class="hero-t"><h1>What do you feel<br>like eating <span class="pop">today?</span></h1><p>Hello, ERICA. Food within a 7-minute walk.</p></div>
   <div class="hsearch"><form class="search" onsubmit="event.preventDefault();S.q=this.q.value;S.limit=30;location.hash='explore'"><label class="sr" for="q">Search</label>${ic("search")}<input id="q" name="q" placeholder="Search food or restaurant, 한글 OK" autocomplete="off"></form><a class="sqbtn" href="#explore" aria-label="Filters">${ic("filter")}</a></div>
   ${modePicker()}
   ${banner()}
@@ -839,7 +880,7 @@ const TABS=[["home","Home","home"],["explore","Explore","compass"],["bot","AI Bo
 function route(){return (location.hash||"#home").slice(1)||"home";}
 let lastRoute=null;
 // ---------- Korean UI text (English is the source; names come from places.json) ----------
-const D={"Hanyang Univ. ERICA":"한양대 ERICA","What do you feel":"오늘 뭐 먹고","like eating today?":"싶으세요?","Hello, ERICA. Food within a 7-minute walk.":"안녕하세요, ERICA! 걸어서 7분 안의 맛집이에요.","Search":"검색",
+const D={"Hanyang Univ. ERICA":"한양대 ERICA","What do you feel":"오늘 뭐 먹고","like eating today?":"싶으세요?","like eating":"","today?":"싶으세요?","Hello, ERICA. Food within a 7-minute walk.":"안녕하세요, ERICA! 걸어서 7분 안의 맛집이에요.","Search":"검색",
 "General":"일반","Halal":"할랄","Veggie":"채식","Mart":"마트","Vegetarian":"채식","Vegan":"비건",
 "Hungry between classes?":"수업 사이에 배고프세요?","Tell Foodie AI your mood. It picks a place for you.":"Foodie AI에게 기분을 말해 보세요. 식당을 골라 드려요.","Ask AI":"AI에게 묻기",
 "Halal food near ERICA":"ERICA 근처 할랄 음식","Places checked by the HESS Food Guide, plus pork-free options.":"HESS 푸드 가이드 확인 식당과 돼지고기 없는 메뉴가 있는 곳이에요.","Plant-based picks":"채식 추천","Vegetarian and vegan dishes near campus.":"캠퍼스 근처 채식·비건 메뉴예요.","Halal groceries nearby":"근처 할랄 식료품","Chicken, meat, sausage and instant noodles.":"닭고기, 고기, 소시지, 라면.","See marts":"마트 보기","See all":"전체 보기",
