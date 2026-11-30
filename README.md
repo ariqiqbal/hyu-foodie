@@ -110,3 +110,45 @@ vercel --prod               # real link
 - Database rules (in `schema.sql`): each user can change only their own votes and saved places.
   Everybody sees only vote totals, not who voted.
 - Pictures are AI-made sample photos of the food type, not photos of the real shops.
+
+## Range (since v4)
+
+- `places.json`: 57 places = all restaurants and cafes within 500 m of ERICA + all halal places.
+- `places_all_1500m.json`: the old full list (540 places), kept as a backup. The app does not use it.
+
+## Add a real food photo after a survey
+
+1. Put the photo in the `photos` folder, for example `photos/zaika.jpg` (max ~300 KB, 1200 px wide).
+2. In `places.json`, find the place and set `"photo":"photos/zaika.jpg"` and `"surveyed":true`.
+3. The app shows "Real photo · HYU Foodie team" and a green "Checked by team" badge.
+
+## Halal marts (`marts.json`)
+
+One entry per shop. Only `id` and `name` are required.
+
+```json
+[
+  {
+    "id": "ansan-halal-mart",
+    "name": "Ansan Halal Mart",
+    "ko": "안산 할랄마트",
+    "halal": true,
+    "address": "경기 안산시 ...",
+    "lat": 37.29, "lon": 126.83, "m": 420,
+    "hours": "10:00–22:00",
+    "phone": "031-000-0000",
+    "items": ["Halal chicken", "Lamb", "Basmati rice", "Spices"],
+    "photo": "photos/ansan-halal-mart.jpg",
+    "note": "Fresh meat on Friday"
+  }
+]
+```
+
+`"halal": true` shows the blue "Halal certified" badge. With `false`, the shop shows "Halal items".
+
+## v7: ratings, language, dark mode
+
+- **Student star ratings (1–5):** run `supabase/ratings.sql` once in Supabase → SQL Editor. Without it, ratings stay on each phone only.
+- **Kakao Map ratings:** run `python fetch_kakao_ratings.py` on your computer in this folder. It writes `kakao_ratings.json`. Upload that file to GitHub. Run it again when you want fresh numbers. (Unofficial Kakao page data; it can stop working.)
+- **Language:** the EN/한 button next to search switches English and Korean. Korean UI text is in the `D` list in index.html.
+- **Dark mode:** moon button on Home, or Me → Appearance (System / Light / Dark).
