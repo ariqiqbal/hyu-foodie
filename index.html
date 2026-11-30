@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F5F2ED">
+<meta name="theme-color" content="#F2F3F5">
 <meta name="description" content="HYU Foodie: halal, pork-free, vegan and Chinese food near Hanyang University ERICA, with student votes and an AI food bot.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>HYU Foodie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <style>
 /* HYU Foodie v5 — simple modern look: warm white, one orange accent, deep green for halal, soft cards */
 :root{
@@ -23,7 +23,7 @@
   --red:#B4322A; --red-soft:#FCEAE7; --gold:#9C7000; --gold-soft:#FFF4D1; --naver:#03A94F;
   /* old names kept so older markup still works */
   --blue:var(--brand); --blue-soft:var(--brand-soft); --cream:var(--bg); --orange:var(--brand); --orange-soft:var(--brand-soft); --green:var(--veg); --green-soft:var(--veg-soft); --sky:var(--brand-soft);
-  --display:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --body:var(--display);
+  --display:"Plus Jakarta Sans","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif; --body:var(--display);
   --shadow:0 1px 2px rgba(24,24,27,.04),0 6px 20px rgba(24,24,27,.06); --shadow-sm:0 1px 2px rgba(24,24,27,.05);
   color-scheme:light;
 }
@@ -352,22 +352,24 @@ html,body{background:var(--bg);color:var(--ink)}
 .topbar .locpill{min-width:0;overflow:hidden;white-space:nowrap}
 @media (max-width:370px){.topbar .locpill{font-size:12px;padding-right:10px}.langtog button{min-width:36px;padding:0 9px}}
 
-/* v8 "Navy Sand + Terracotta": dark blue main colour, soft terracotta accent, sand background */
-:root{--bg:#F5F2ED;--paper:#FFFFFF;--line:#EAE4DA;--ink:#1C2430;--muted:#5E636B;--chip:#F1ECE4;
+/* v8 "Navy Sand + Amber": dark blue main colour, golden amber accent, sand background */
+:root{--bg:#F2F3F5;--paper:#FFFFFF;--line:#E3E6EA;--ink:#1C2430;--muted:#5E636B;--chip:#EEF0F3;
   --brand:#163A5C;--brand-dark:#0E263D;--brand-ink:#163A5C;--brand-soft:#E4ECF3;
-  --accent:#D9774A;--accent-strong:#B85C34;--accent-soft:#F8E8DE;--accent-ink:#9A4A23;--tile:#EFE6D8;--star:#E9A23B;
+  --accent:#F2A93B;--accent-strong:#F2A93B;--on-accent:#0E263D;--accent-soft:#FDF1DC;--accent-ink:#8A5A00;--tile:#E6EBF1;--star:#F2A93B;
   --grad:linear-gradient(135deg,#24557F 0%,#0E263D 100%);--bn:linear-gradient(120deg,#0E263D 0%,#24557F 100%);--bn1:#0E263D;
   --shadow:0 6px 20px rgba(20,30,40,.06);--shadow-sm:0 3px 10px rgba(20,30,40,.06)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111618;--paper:#1B2326;--line:#2C373B;--chip:#232D31;--muted:#B0B6BA;
-  --brand:#7FB2D9;--brand-dark:#0E263D;--brand-ink:#9CC6E6;--brand-soft:#16293A;--accent:#E8946A;--accent-strong:#C4673D;--accent-soft:#33221A;--accent-ink:#F2B595;--tile:#262622;--bn1:#0B1F30}}
+  --brand:#7FB2D9;--brand-dark:#0E263D;--brand-ink:#9CC6E6;--brand-soft:#16293A;--accent:#F5B950;--accent-strong:#F5B950;--on-accent:#0E263D;--accent-soft:#33280F;--accent-ink:#F8D48C;--tile:#26241D;--bn1:#0B1F30}}
 :root[data-theme="dark"]{--bg:#111618;--paper:#1B2326;--line:#2C373B;--chip:#232D31;--muted:#B0B6BA;
-  --brand:#7FB2D9;--brand-dark:#0E263D;--brand-ink:#9CC6E6;--brand-soft:#16293A;--accent:#E8946A;--accent-strong:#C4673D;--accent-soft:#33221A;--accent-ink:#F2B595;--tile:#262622;--bn1:#0B1F30}
+  --brand:#7FB2D9;--brand-dark:#0E263D;--brand-ink:#9CC6E6;--brand-soft:#16293A;--accent:#F5B950;--accent-strong:#F5B950;--on-accent:#0E263D;--accent-soft:#33280F;--accent-ink:#F8D48C;--tile:#26241D;--bn1:#0B1F30}
 body{background:var(--bg)}
 .pc,.gc,.search,.seg,.card:not(.explain),.facts,.stats a,.stats div{border:1px solid var(--line);box-shadow:var(--shadow)}
 .cats{gap:10px}.cat{width:78px;padding:10px 4px 9px;border-radius:20px;gap:6px;background:var(--tile)}
 .cat img,.cat .all{width:54px;height:54px;border:0;box-shadow:0 4px 10px rgba(0,0,0,.10)}
 .sechead h2{display:inline-flex;align-items:center;gap:8px}.sechead h2::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
-.hero-t h1 .pop{color:var(--accent)}
+.hero-t h1 .pop{color:#24557F}
+:root[data-theme="dark"] .hero-t h1 .pop{color:#7FB2D9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero-t h1 .pop{color:#7FB2D9}}
 .banner{background:var(--bn)!important}.banner::before{background:linear-gradient(90deg,var(--bn1) 42%,transparent 78%)!important}
 .banner .cta{color:#0E263D}
 .seg button[aria-pressed="true"],.sqbtn,.tab.ai .ic,.locpill i,.profile,.bubble.me{background:var(--grad)}
@@ -375,22 +377,25 @@ body{background:var(--bg)}
 .langtog{border-color:#163A5C}.langtog button{color:var(--brand-ink)}
 :root[data-theme="dark"] .langtog{border-color:#7FB2D9}
 .tab[aria-current="page"]{color:var(--brand-ink)}.tab[aria-current="page"]::after{background:var(--accent)}
-.tab.ai[aria-current="page"] .ic{background:var(--accent-strong)}
-.gc .heart{background:var(--grad);color:#fff}.gc .heart[aria-pressed="true"]{background:var(--accent-strong);color:#fff}
+.tab.ai[aria-current="page"] .ic{background:var(--accent-strong);color:var(--on-accent)}
+.gc .heart{background:var(--grad);color:#fff}.gc .heart[aria-pressed="true"]{background:var(--accent-strong);color:var(--on-accent)}
 .heart[aria-pressed="true"],.iconbtn[aria-pressed="true"]{color:var(--accent)}
 .seeall{color:var(--brand-ink)}
 .vote .btn{border:1.5px solid var(--accent)}
-.vote .yes[aria-pressed="true"]{background:var(--accent-strong);color:#fff;border-color:var(--accent-strong)}
-.rate button.on{background:var(--accent-soft);color:var(--accent-strong)}
+.vote .yes[aria-pressed="true"]{background:var(--accent-strong);color:var(--on-accent);border-color:var(--accent-strong)}
+.rate button.on{background:var(--accent-soft);color:var(--accent)}
 .note.tip{background:var(--accent-soft);color:var(--accent-ink)}
 .vt svg{color:var(--accent)}
-.btn.orange,.btn.accent{background:var(--accent-strong);color:#fff}
+.btn.orange,.btn.accent{background:var(--accent-strong);color:var(--on-accent)}
 h1{letter-spacing:-.03em}h2,h3{letter-spacing:-.02em}
 .pc,.gc,.card:not(.explain){border-radius:22px}
 .chip,.badge{letter-spacing:.01em}
 .seg{border-radius:18px}.seg button{border-radius:14px;transition:background .2s}
 .cat{transition:transform .15s}.cat:active,.pc:active,.gc:active{transform:scale(.98)}
 .vote .btn{border-radius:14px}
+.cat .ci{width:54px;height:54px;border-radius:50%;background:var(--paper);display:grid;place-items:center;color:var(--brand-ink);box-shadow:0 4px 10px rgba(14,38,61,.08)}
+.cat .ci svg{width:27px;height:27px}
+.cat:nth-child(2) .ci,.cat:nth-child(5) .ci,.cat:nth-child(8) .ci{color:var(--brand-ink)}
 </style>
 </head>
 <body>
@@ -457,7 +462,7 @@ async function rate(id,stars){
   toast(next?(KO()?`${next}점을 주셨어요. 감사합니다!`:`Thanks! You gave ${next} star${next>1?"s":""}.`):(KO()?"평점을 지웠어요":"Rating removed"));loadRatings().then(softRender);
 }
 function applyTheme(){const r=document.documentElement;if(S.theme==="system")r.removeAttribute("data-theme");else r.setAttribute("data-theme",S.theme);
-  const dark=S.theme==="dark"||(S.theme==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=dark?"#111618":"#F5F2ED";}
+  const dark=S.theme==="dark"||(S.theme==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=dark?"#111618":"#F2F3F5";}
 function setTheme(t){S.theme=t;try{localStorage.setItem("hyu-theme",t)}catch(e){}applyTheme();render();}
 function toggleDark(){const dark=document.documentElement.getAttribute("data-theme")==="dark"||(S.theme==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);setTheme(dark?"light":"dark");}
 function setLang(l){S.lang=l;try{localStorage.setItem("hyu-lang",l)}catch(e){}document.documentElement.lang=l;render();}
@@ -537,12 +542,25 @@ function sorted(list){return [...list].sort((a,b)=>score(b)-score(a));}
 // ---------- views ----------
 const MICON={general:"bowl",halal:"shield",veg:"leaf",mart:"bag"};
 function modePicker(){return `<div class="seg" role="group" aria-label="Choose your interface">${Object.entries(MODES).map(([k,[l]])=>`<button aria-pressed="${S.mode===k}" onclick="setMode('${k}')">${ic(MICON[k])}${k==="veg"?"Veggie":l}</button>`).join("")}</div>`;}
-function cat(l,f,img){return `<a class="cat" href="#explore" onclick="S.filter='${f}';S.limit=30;S.sort='top'">${img?`<img src="img/${img}.webp" alt="">`:`<span class="all">${ic("grid")}</span>`}${l}</a>`;}
+const CATI={
+ korean:'<path d="M3 12h18a9 8 0 0 1-18 0z"/><path d="M8 20h8"/><path d="M15 3 11 10M19 3l-4 7"/>',
+ cafe:'<path d="M4 9h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 2.5c0 1.5 1 1.5 1 3M12 2.5c0 1.5 1 1.5 1 3"/><path d="M5 21h10"/>',
+ chinese:'<path d="M3 15c0-4.4 4-8 9-8s9 3.6 9 8z"/><path d="M8 9.5 9 12M12 8.5V12M16 9.5 15 12"/><path d="M3 15h18v1.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ japanese:'<rect x="3" y="11" width="18" height="7" rx="3.5"/><path d="M5 11c1.5-3.5 12.5-3.5 14 0"/><path d="M9 11v7M15 11v7"/>',
+ chicken:'<path d="M14.5 3a6 6 0 0 1 4.2 10.3l-3.2 3.2a3.5 3.5 0 0 1-5-5l3.2-3.2"/><path d="M10.5 14.5 6.5 18.5"/><circle cx="5" cy="19.5" r="1.6"/><circle cx="4.2" cy="17" r="1.3"/>',
+ western:'<path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14h18"/><path d="M4 17h16v.5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M9 7.5h.01M12 6.5h.01M15 7.5h.01"/>',
+ street:'<path d="M3 21 21 3"/><rect x="6.2" y="12.8" width="5" height="3.4" rx="1.7" transform="rotate(-45 8.7 14.5)"/><rect x="10.2" y="8.8" width="5" height="3.4" rx="1.7" transform="rotate(-45 12.7 10.5)"/><rect x="14.2" y="4.8" width="5" height="3.4" rx="1.7" transform="rotate(-45 16.7 6.5)"/>',
+ dessert:'<path d="M6 12h12l-1.8 8.5H7.8z"/><path d="M5.5 12a6.5 5 0 0 1 13 0"/><path d="M12 4.5v2"/><circle cx="12" cy="3.5" r="1"/>',
+ halal:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+ porkfree:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6 18.4 18.4"/><ellipse cx="12" cy="12.5" rx="3.2" ry="2.4"/><path d="M11 12.5h.01M13 12.5h.01"/>',
+ pick:'<circle cx="12" cy="8" r="6"/><path d="M15.5 12.9 17 22l-5-3-5 3 1.5-9.1"/>',
+ all:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'};
+function cat(l,f,icon){return `<a class="cat" href="#explore" onclick="S.filter='${f}';S.limit=30;S.sort='top'"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CATI[icon||"all"]}</svg></span>${l}</a>`;}
 function seeAll(f,sort){return `<a href="#explore" onclick="S.filter='${f}';S.sort='${sort||"top"}';S.limit=30" class="seeall">See all</a>`;}
 function sechead(t,link){return `<div class="sechead"><h2>${t}</h2>${link||""}</div>`;}
 function hchips(){
-  const C={general:[["Korean","Korean","hansang"],["Cafe","Cafe","coffee"],["chinese","Chinese","jjajang"],["Japanese","Japanese","japanese"],["Chicken","Chicken","chicken"],["Western","Western","pasta"],["Korean street food","Street food","bunsik"],["Snacks & dessert","Dessert","dessert"]],halal:[["halal","Halal","kebab"],["porkfree","Pork-free","chicken"],["pick","ERICA Pick","indian"]],veg:[],mart:[]}[S.mode]||[];
-  if(!C.length)return "";return `<div class="cats" role="group" aria-label="Categories">${C.map(([f,l,img])=>cat(l,f,img)).join("")}${cat("All","all")}</div>`;}
+  const C={general:[["Korean","Korean","korean"],["Cafe","Cafe","cafe"],["chinese","Chinese","chinese"],["Japanese","Japanese","japanese"],["Chicken","Chicken","chicken"],["Western","Western","western"],["Korean street food","Street food","street"],["Snacks & dessert","Dessert","dessert"]],halal:[["halal","Halal","halal"],["porkfree","Pork-free","porkfree"],["pick","ERICA Pick","pick"]],veg:[],mart:[]}[S.mode]||[];
+  if(!C.length)return "";return `<div class="cats" role="group" aria-label="Categories">${C.map(([f,l,img])=>cat(l,f,img)).join("")}${cat("All","all","all")}</div>`;}
 function banner(){
   const B={general:["Hungry between classes?","Tell Foodie AI your mood. It picks a place for you.","Ask AI","#bot","img/hansang.webp"],
     halal:["Halal food near ERICA","Places checked by the HESS Food Guide, plus pork-free options.","See all","#explore","img/kebab.webp"],
